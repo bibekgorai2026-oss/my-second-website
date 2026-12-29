@@ -269,7 +269,7 @@ footer {
 </div>
 
 <audio id="music" loop>
-    <source src="music.mp3" type="audio/mpeg">
+    <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -439,12 +439,11 @@ function showWish() {
 // BACKGROUND MUSIC
 
 function toggleMusic() {
-
     const music = document.getElementById("music");
 
     if (music.paused) {
-        music.play().catch(() => {
-            alert("Please add music.mp3 to your folder.");
+        music.play().catch(error => {
+            alert("Music error: " + error.message);
         });
     } else {
         music.pause();
